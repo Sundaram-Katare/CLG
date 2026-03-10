@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dark Mode Toggle</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        body.light-mode {
+            background-color: #ffffff;
+            color: #333333;
+        }
+
+        body.dark-mode {
+            background-color: #1e1e1e;
+            color: #e0e0e0;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            background-color: inherit;
+        }
+
+        body.dark-mode .container {
+            box-shadow: 0 4px 6px rgba(255, 255, 255, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+
+        .toggle-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .toggle-button {
+            width: 60px;
+            height: 30px;
+            background-color: #ccc;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            position: relative;
+            transition: background-color 0.3s ease;
+            outline: none;
+        }
+
+        .toggle-button::after {
+            content: '';
+            position: absolute;
+            width: 26px;
+            height: 26px;
+            background-color: white;
+            border-radius: 50%;
+            top: 2px;
+            left: 2px;
+            transition: left 0.3s ease;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        body.dark-mode .toggle-button {
+            background-color: #4a9eff;
+        }
+
+        body.dark-mode .toggle-button::after {
+            left: 32px;
+        }
+
+        .status {
+            font-size: 18px;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        .info {
+            margin-top: 30px;
+            padding: 20px;
+            border-radius: 6px;
+            background-color: rgba(0, 0, 0, 0.05);
+        }
+
+        body.dark-mode .info {
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        .info h2 {
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        .info p {
+            font-size: 14px;
+            line-height: 1.6;
+            opacity: 0.8;
+        }
+
+        .feature-list {
+            list-style: none;
+            margin-top: 15px;
+        }
+
+        .feature-list li {
+            padding: 8px 0;
+            font-size: 14px;
+        }
+
+        .feature-list li::before {
+            content: '✓ ';
+            color: #4a9eff;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+    </style>
+</head>
+<body class="light-mode">
+    <div class="container">
+        <h1>🌓 Dark Mode Toggle</h1>
+        
+        <div class="toggle-wrapper">
+            <button class="toggle-button" id="themeToggle" aria-label="Toggle dark mode"></button>
+            <p class="status" id="status">Light Mode Active</p>
+        </div>
+
+        <div class="info">
+            <h2>About localStorage</h2>
+            <p>Your theme preference is saved using the localStorage API. When you refresh the page or return later, your choice will be remembered!</p>
+            <ul class="feature-list">
+                <li>Smooth theme transitions</li>
+                <li>Persistent across sessions</li>
+                <li>Simple button toggle</li>
+                <li>No sign-up required</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        // Get the toggle button and status element
+        const themeToggle = document.getElementById('themeToggle');
+        const statusText = document.getElementById('status');
+        const body = document.body;
+
+        // Load saved theme from localStorage
+        function initializeTheme() {
+            const savedTheme = localStorage.getItem('theme');
+            
+            // If theme is saved, apply it; otherwise default to light mode
+            if (savedTheme === 'dark') {
+                body.classList.remove('light-mode');
+                body.classList.add('dark-mode');
+                statusText.textContent = 'Dark Mode Active';
+            } else {
+                body.classList.remove('dark-mode');
+                body.classList.add('light-mode');
+                statusText.textContent = 'Light Mode Active';
+                localStorage.setItem('theme', 'light');
+            }
+        }
+
+        // Toggle theme and save to localStorage
+        function toggleTheme() {
+            if (body.classList.contains('dark-mode')) {
+                // Switch to light mode
+                body.classList.remove('dark-mode');
+                body.classList.add('light-mode');
+                statusText.textContent = 'Light Mode Active';
+                localStorage.setItem('theme', 'light');
+            } else {
+                // Switch to dark mode
+                body.classList.remove('light-mode');
+                body.classList.add('dark-mode');
+                statusText.textContent = 'Dark Mode Active';
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+
+        // Add event listener to toggle button
+        themeToggle.addEventListener('click', toggleTheme);
+
+        // Initialize theme on page load
+        initializeTheme();
+    </script>
+</body>
+</html>

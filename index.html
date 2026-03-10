@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Apps - Day 6 Assignment</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 50px;
+        }
+
+        header h1 {
+            font-size: 48px;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        header p {
+            font-size: 18px;
+            opacity: 0.95;
+            margin-bottom: 10px;
+        }
+
+        .assignment-info {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            backdrop-filter: blur(10px);
+            margin-bottom: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .assignment-info h3 {
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .assignment-info ul {
+            list-style-position: inside;
+            opacity: 0.9;
+        }
+
+        .assignment-info li {
+            margin: 5px 0;
+        }
+
+        .apps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .app-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .app-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+        }
+
+        .app-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+        .app-header h2 {
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+
+        .app-header p {
+            opacity: 0.9;
+            font-size: 14px;
+        }
+
+        .app-body {
+            padding: 25px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .features {
+            margin-bottom: 20px;
+            flex: 1;
+        }
+
+        .features h3 {
+            color: #333;
+            margin-bottom: 12px;
+            font-size: 16px;
+        }
+
+        .features ul {
+            list-style: none;
+        }
+
+        .features li {
+            color: #555;
+            margin: 8px 0;
+            padding-left: 25px;
+            position: relative;
+            font-size: 14px;
+        }
+
+        .features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .launch-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            text-align: center;
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            width: 100%;
+        }
+
+        .launch-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .launch-btn:active {
+            transform: scale(0.98);
+        }
+
+        .tech-info {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            padding: 25px;
+            border-radius: 8px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            margin-bottom: 30px;
+        }
+
+        .tech-info h3 {
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .tech-info p {
+            margin-bottom: 10px;
+            opacity: 0.95;
+            line-height: 1.6;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .tag {
+            background-color: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        footer {
+            text-align: center;
+            color: white;
+            opacity: 0.8;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .github-link {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        .github-link:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 32px;
+            }
+
+            .apps-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚀 Mini Apps Portfolio</h1>
+            <p>Day 6 Assignment - localStorage Mastery</p>
+            <p style="font-size: 14px; opacity: 0.8;">Practical demonstration of localStorage API and inline CSS styling</p>
+        </header>
+
+        <div class="assignment-info">
+            <h3>📋 Assignment Overview:</h3>
+            <ul>
+                <li>Build TWO mini apps with localStorage persistence</li>
+                <li>Understand localStorage API and its basic functions</li>
+                <li>Practice inline style CSS implementation</li>
+                <li>Ensure data survives page refresh</li>
+                <li>Push to GitHub for portfolio</li>
+            </ul>
+        </div>
+
+        <div class="apps-grid">
+            <!-- Dark Mode Toggle Card -->
+            <div class="app-card">
+                <div class="app-header">
+                    <h2>🌓 Dark Mode Toggle</h2>
+                    <p>Theme persistence with localStorage</p>
+                </div>
+                <div class="app-body">
+                    <div class="features">
+                        <h3>Features:</h3>
+                        <ul>
+                            <li>Light/Dark mode toggle</li>
+                            <li>Smooth transitions</li>
+                            <li>Persistent theme choice</li>
+                            <li>Clean UI design</li>
+                        </ul>
+                    </div>
+                    <a href="./dark-mode-toggle/index.html" class="launch-btn">Launch App</a>
+                </div>
+            </div>
+
+            <!-- Sticky Notes Card -->
+            <div class="app-card">
+                <div class="app-header">
+                    <h2>📝 Sticky Notes</h2>
+                    <p>Full CRUD operations with localStorage</p>
+                </div>
+                <div class="app-body">
+                    <div class="features">
+                        <h3>Features:</h3>
+                        <ul>
+                            <li>Create unlimited notes</li>
+                            <li>Edit note content</li>
+                            <li>Multiple colors</li>
+                            <li>Delete notes</li>
+                            <li>Auto-persist to storage</li>
+                        </ul>
+                    </div>
+                    <a href="./sticky-notes/index.html" class="launch-btn">Launch App</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="tech-info">
+            <h3>💡 Key Learning Points:</h3>
+            <p><strong>localStorage API:</strong> Used to store data locally in the browser that persists across sessions. Perfect for user preferences and small amounts of data.</p>
+            <p><strong>Methods:</strong></p>
+            <ul style="margin-left: 20px;">
+                <li>✓ localStorage.setItem(key, value) - Store data</li>
+                <li>✓ localStorage.getItem(key) - Retrieve data</li>
+                <li>✓ localStorage.removeItem(key) - Delete data</li>
+                <li>✓ localStorage.clear() - Clear all data</li>
+            </ul>
+            <p style="margin-top: 15px;"><strong>Inline CSS:</strong> All styling is done using inline &lt;style&gt; tags rather than external stylesheets, demonstrating complete styling flexibility.</p>
+            <div class="tech-stack">
+                <span class="tag">HTML5</span>
+                <span class="tag">CSS3</span>
+                <span class="tag">JavaScript (Vanilla)</span>
+                <span class="tag">localStorage API</span>
+                <span class="tag">Responsive Design</span>
+            </div>
+        </div>
+
+        <footer>
+            <p>Submission for March 9-10, 2026</p>
+            <p>Ready for GitHub deployment 🚀</p>
+        </footer>
+    </div>
+</body>
+</html>
