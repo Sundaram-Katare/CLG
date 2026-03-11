@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Registration Form</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: Arial, sans-serif;
+        background: #f0f2f5;
+        display: flex;
+        justify-content: center;
+        padding: 40px 16px;
+      }
+      .container {
+        background: #fff;
+        padding: 32px;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        width: 100%;
+        max-width: 440px;
+      }
+      h1 {
+        margin-bottom: 24px;
+        font-size: 1.4rem;
+        text-align: center;
+      }
+      .field {
+        margin-bottom: 18px;
+      }
+      label {
+        display: block;
+        margin-bottom: 4px;
+        font-size: 0.9rem;
+        font-weight: bold;
+      }
+      input {
+        width: 100%;
+        padding: 9px 12px;
+        border: 1.5px solid #ccc;
+        border-radius: 5px;
+        font-size: 0.95rem;
+        outline: none;
+        transition: border-color 0.2s;
+      }
+      input:focus {
+        border-color: #4a90e2;
+      }
+      input.valid {
+        border-color: #22c55e;
+      }
+      input.invalid {
+        border-color: #ef4444;
+      }
+      .msg {
+        font-size: 0.78rem;
+        margin-top: 4px;
+        min-height: 16px;
+      }
+      .msg.error {
+        color: #ef4444;
+      }
+      .msg.ok {
+        color: #22c55e;
+      }
+      .pw-wrap {
+        position: relative;
+      }
+      .pw-wrap input {
+        padding-right: 44px;
+      }
+      .toggle-btn {
+        position: absolute;
+        right: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: none;
+        border: none;
+        cursor: pointer;
+        font-size: 1rem;
+        color: #555;
+      }
+      /* strength meter */
+      .strength-bar {
+        display: flex;
+        gap: 4px;
+        margin-top: 6px;
+      }
+      .strength-bar span {
+        flex: 1;
+        height: 5px;
+        border-radius: 3px;
+        background: #e0e0e0;
+        transition: background 0.3s;
+      }
+      .strength-label {
+        font-size: 0.75rem;
+        margin-top: 3px;
+        color: #666;
+      }
+      button[type="submit"] {
+        width: 100%;
+        padding: 10px;
+        background: #4a90e2;
+        color: #fff;
+        border: none;
+        border-radius: 5px;
+        font-size: 1rem;
+        cursor: pointer;
+        margin-top: 4px;
+      }
+      button[type="submit"]:hover {
+        background: #357abd;
+      }
+      .submissions {
+        margin-top: 28px;
+      }
+      .submissions h2 {
+        font-size: 1rem;
+        margin-bottom: 10px;
+      }
+      .sub-entry {
+        background: #f8f8f8;
+        border: 1px solid #e0e0e0;
+        border-radius: 5px;
+        padding: 8px 12px;
+        margin-bottom: 8px;
+        font-size: 0.82rem;
+        line-height: 1.6;
+      }
+      .clear-btn {
+        margin-top: 8px;
+        background: none;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        padding: 4px 10px;
+        cursor: pointer;
+        font-size: 0.8rem;
+      }
+      .clear-btn:hover {
+        background: #ffeaea;
+        border-color: #ef4444;
+        color: #ef4444;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Registration Form</h1>
+      <form id="regForm" novalidate>
+        <!-- Name -->
+        <div class="field">
+          <label for="name">Full Name</label>
+          <input
+            type="text"
+            id="name"
+            placeholder="John Doe"
+            autocomplete="off"
+          />
+          <div class="msg" id="nameMsg"></div>
+        </div>
+
+        <!-- Email -->
+        <div class="field">
+          <label for="email">Email</label>
+          <input
+            type="email"
+            id="email"
+            placeholder="john@example.com"
+            autocomplete="off"
+          />
+          <div class="msg" id="emailMsg"></div>
+        </div>
+
+        <!-- Phone -->
+        <div class="field">
+          <label for="phone">Phone</label>
+          <input
+            type="tel"
+            id="phone"
+            placeholder="10-digit number"
+            autocomplete="off"
+            maxlength="15"
+          />
+          <div class="msg" id="phoneMsg"></div>
+        </div>
+
+        <!-- Password -->
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="pw-wrap">
+            <input
+              type="password"
+              id="password"
+              placeholder="Create a password"
+              autocomplete="new-password"
+            />
+            <button
+              type="button"
+              class="toggle-btn"
+              id="togglePw"
+              aria-label="Show/hide password"
+            >
+              &#128065;
+            </button>
+          </div>
+          <div class="strength-bar">
+            <span id="s1"></span><span id="s2"></span><span id="s3"></span
+            ><span id="s4"></span>
+          </div>
+          <div class="strength-label" id="strengthLabel"></div>
+          <div class="msg" id="passwordMsg"></div>
+        </div>
+
+        <button type="submit">Register</button>
+      </form>
+
+      <!-- Submissions list -->
+      <div class="submissions" id="submissionsSection" style="display: none">
+        <h2>Saved Submissions</h2>
+        <div id="subList"></div>
+        <button class="clear-btn" id="clearBtn">Clear All</button>
+      </div>
+    </div>
+
+    <script>
+      // ── Helpers ──────────────────────────────────────────────────────────────
+      const $ = (id) => document.getElementById(id);
+
+      function setValidity(input, msgEl, ok, message) {
+        input.classList.toggle("valid", ok);
+        input.classList.toggle("invalid", !ok && message !== "");
+        msgEl.textContent = message;
+        msgEl.className = "msg " + (ok ? "ok" : message ? "error" : "");
+      }
+
+      // ── Validators ───────────────────────────────────────────────────────────
+      function validateName(val) {
+        val = val.trim();
+        if (!val) return [false, "Name is required."];
+        if (val.length < 2)
+          return [false, "Name must be at least 2 characters."];
+        if (!/^[a-zA-Z\s'-]+$/.test(val))
+          return [
+            false,
+            "Name can only contain letters, spaces, hyphens or apostrophes.",
+          ];
+        return [true, "✓ Looks good!"];
+      }
+
+      function validateEmail(val) {
+        val = val.trim();
+        if (!val) return [false, "Email is required."];
+        const re = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+        if (!re.test(val)) return [false, "Enter a valid email address."];
+        return [true, "✓ Valid email."];
+      }
+
+      function validatePhone(val) {
+        const digits = val.replace(/\D/g, "");
+        if (!val) return [false, "Phone is required."];
+        if (digits.length !== 10)
+          return [false, "Enter a valid phone number (10 digits)."];
+        return [true, "✓ Valid phone."];
+      }
+
+      function validatePassword(val) {
+        if (!val) return [false, "Password is required."];
+        if (val.length < 6)
+          return [false, "Password must be at least 6 characters."];
+        return [true, "✓ Strong enough!"];
+      }
+
+      // ── Password strength ────────────────────────────────────────────────────
+      const levels = [
+        { color: "#ef4444", label: "Weak" },
+        { color: "#f97316", label: "Fair" },
+        { color: "#eab308", label: "Good" },
+        { color: "#22c55e", label: "Strong" },
+      ];
+
+      function getStrength(val) {
+        let score = 0;
+        if (val.length >= 8) score++;
+        if (/[A-Z]/.test(val)) score++;
+        if (/[0-9]/.test(val)) score++;
+        if (/[^A-Za-z0-9]/.test(val)) score++;
+        return score; // 0–4
+      }
+
+      function updateStrength(val) {
+        const bars = [1, 2, 3, 4].map((i) => $("s" + i));
+        const label = $("strengthLabel");
+        bars.forEach((b) => (b.style.background = "#e0e0e0"));
+        label.textContent = "";
+        if (!val) return;
+        const score = getStrength(val); // 1–4 after first char
+        const level = Math.max(score - 1, 0); // index 0–3
+        for (let i = 0; i < score; i++)
+          bars[i].style.background = levels[level].color;
+        label.textContent = levels[level].label;
+        label.style.color = levels[level].color;
+      }
+
+      // ── Real-time events ─────────────────────────────────────────────────────
+      $("name").addEventListener("input", (e) => {
+        const [ok, msg] = validateName(e.target.value);
+        setValidity(e.target, $("nameMsg"), ok, msg);
+      });
+
+      $("email").addEventListener("input", (e) => {
+        const [ok, msg] = validateEmail(e.target.value);
+        setValidity(e.target, $("emailMsg"), ok, msg);
+      });
+
+      $("phone").addEventListener("input", (e) => {
+        const [ok, msg] = validatePhone(e.target.value);
+        setValidity(e.target, $("phoneMsg"), ok, msg);
+      });
+
+      $("password").addEventListener("input", (e) => {
+        const val = e.target.value;
+        updateStrength(val);
+        const [ok, msg] = validatePassword(val);
+        setValidity(e.target, $("passwordMsg"), ok, msg);
+      });
+
+      // ── Show / Hide password ──────────────────────────────────────────────────
+      $("togglePw").addEventListener("click", () => {
+        const pw = $("password");
+        const show = pw.type === "password";
+        pw.type = show ? "text" : "password";
+        $("togglePw").innerHTML = show ? "&#128064;" : "&#128065;";
+      });
+
+      // ── Form submission ───────────────────────────────────────────────────────
+      $("regForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        const nameVal = $("name").value;
+        const emailVal = $("email").value;
+        const phoneVal = $("phone").value;
+        const pwVal = $("password").value;
+
+        const [nOk, nMsg] = validateName(nameVal);
+        const [eOk, eMsg] = validateEmail(emailVal);
+        const [pOk, pMsg] = validatePhone(phoneVal);
+        const [wOk, wMsg] = validatePassword(pwVal);
+
+        setValidity($("name"), $("nameMsg"), nOk, nMsg);
+        setValidity($("email"), $("emailMsg"), eOk, eMsg);
+        setValidity($("phone"), $("phoneMsg"), pOk, pMsg);
+        setValidity($("password"), $("passwordMsg"), wOk, wMsg);
+
+        if (!nOk || !eOk || !pOk || !wOk) return;
+
+        // Save to localStorage
+        const submissions = JSON.parse(
+          localStorage.getItem("submissions") || "[]",
+        );
+        submissions.push({
+          name: nameVal.trim(),
+          email: emailVal.trim(),
+          phone: phoneVal.trim(),
+          submittedAt: new Date().toLocaleString(),
+        });
+        localStorage.setItem("submissions", JSON.stringify(submissions));
+
+        // Reset form
+        $("regForm").reset();
+        ["name", "email", "phone", "password"].forEach((id) => {
+          const el = $(id);
+          el.classList.remove("valid", "invalid");
+          $(id + "Msg").textContent = "";
+        });
+        updateStrength("");
+
+        renderSubmissions();
+        alert("Registered successfully!");
+      });
+
+      // ── Render submissions list ───────────────────────────────────────────────
+      function renderSubmissions() {
+        const submissions = JSON.parse(
+          localStorage.getItem("submissions") || "[]",
+        );
+        const section = $("submissionsSection");
+        const list = $("subList");
+        if (!submissions.length) {
+          section.style.display = "none";
+          return;
+        }
+        section.style.display = "block";
+        list.innerHTML = submissions
+          .map(
+            (s, i) =>
+              `<div class="sub-entry">
+        <strong>#${i + 1}</strong> &nbsp;
+        ${s.name} &bull; ${s.email} &bull; ${s.phone}<br/>
+        <small style="color:#888">${s.submittedAt}</small>
+      </div>`,
+          )
+          .join("");
+      }
+
+      $("clearBtn").addEventListener("click", () => {
+        if (confirm("Clear all submissions?")) {
+          localStorage.removeItem("submissions");
+          renderSubmissions();
+        }
+      });
+
+      // Init
+      renderSubmissions();
+    </script>
+  </body>
+</html>
