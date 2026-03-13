@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <h1>Promise Example</h1>
+    <button id="btn">Click</button>
+
+    <p class="para">OutPut</p>
+    
+    <script>
+        const fetch = () => {
+            return new Promise(function (resolve, reject) {
+               setTimeout(() => {
+                 let success = true;
+
+                 if(success) {
+                    resolve("Promise Resolved");
+                 } else {
+                    reject("Promise Rejected");
+                 }
+               }, 1000);
+            });
+        }
+
+        document.getElementById("btn").addEventListener("click", () => {
+            document.querySelector(".para").innerText = "Loading..."
+            fetch().then((result) => {
+                document.querySelector(".para").innerText = result;
+            })
+            .catch((error) => {
+                document.querySelector(".para").innerText = error;
+            })
+        });
+    </script>
+    
+</body>
+</html>
