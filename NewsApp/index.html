@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>News App</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f4f4f4;
+        }
+
+        header {
+            background: #1e90ff;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            padding: 15px;
+        }
+
+        button {
+            padding: 10px 15px;
+            border: none;
+            background: #1e90ff;
+            color: white;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background: #0b6ad6;
+        }
+
+        #newsContainer {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .newsCard {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .newsCard img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .newsContent {
+            padding: 15px;
+        }
+
+        .newsContent h3 {
+            margin: 0 0 10px;
+            font-size: 18px;
+        }
+
+        .newsContent p {
+            font-size: 14px;
+            color: #444;
+        }
+
+        .newsContent a {
+            display: inline-block;
+            margin-top: 10px;
+            color: #1e90ff;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <header>
+        <h1>News App</h1>
+        <p>Latest News by Topic</p>
+    </header>
+
+    <div class="controls">
+
+        <button onclick="getNews('technology')">Technology</button>
+        <button onclick="getNews('business')">Business</button>
+        <button onclick="getNews('sports')">Sports</button>
+        <button onclick="getNews('health')">Health</button>
+
+    </div>
+
+    <div id="newsContainer"></div>
+
+    <script>
+
+        const apiKey = "YOUR_API_KEY_HERE"
+
+        async function getNews(topic) {
+
+            const url = `https://newsapi.org/v2/top-headlines?country=us&category=${topic}&apiKey=${apiKey}`
+
+            const response = await fetch(url)
+            const data = await response.json()
+
+            displayNews(data.articles)
+
+        }
+
+        function displayNews(articles) {
+
+            const container = document.getElementById("newsContainer")
+
+            container.innerHTML = ""
+
+            articles.forEach(article => {
+
+                const card = document.createElement("div")
+                card.className = "newsCard"
+
+                card.innerHTML = `
+<img src="${article.urlToImage || 'https://via.placeholder.com/300'}">
+
+<div class="newsContent">
+
+<h3>${article.title}</h3>
+
+<p>${article.description || "No description available"}</p>
+
+<a href="${article.url}" target="_blank">Read More</a>
+
+</div>
+`
+
+                container.appendChild(card)
+
+            })
+
+        }
+
+        window.onload = () => {
+
+            getNews("technology")
+
+        }
+
+    </script>
+
+</body>
+
+</html>
